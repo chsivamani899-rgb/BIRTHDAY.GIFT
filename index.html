@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe8d5">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CONFETTI -->
+    <div id="confetti"></div>
+
+    <!-- 1. PASSWORD SCREEN -->
+    <section class="screen active" id="s-lock">
+        <div class="panel">
+
+            <h1>🎁 A Surprise For You!</h1>
+
+            <p>Enter the secret password to unlock your birthday surprise.</p>
+
+            <div class="emoji">🎀🎁🎀</div>
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter password"
+                autocomplete="off"
+            >
+
+            <p class="error" id="passwordError"></p>
+
+            <button class="btn" id="enterButton" type="button">
+                Unlock ❤️
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 2. ASK SCREEN -->
+    <section class="screen" id="s-ask">
+        <div class="panel">
+
+            <h1>I made something for you!</h1>
+
+            <div class="emoji">💝✨💗</div>
+
+            <h2>Do you wanna see it?</h2>
+
+            <div class="row">
+                <button class="btn" id="yesButton" type="button">
+                    YES! ❤️
+                </button>
+
+                <button class="btn" id="noButton" type="button">
+                    NO 😒
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 3. ANGRY SCREEN -->
+    <section class="screen" id="s-angry">
+        <div class="panel">
+
+            <h1>HOW DARE YOU!? 😤</h1>
+
+            <div class="emoji">😡💢😂</div>
+
+            <p>You're not allowed to say NO! Try again! 😂</p>
+
+            <button class="btn" id="tryAgainButton" type="button">
+                TRY AGAIN
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 4. EXCITED SCREEN -->
+    <section class="screen" id="s-excited">
+        <div class="panel">
+
+            <h1>Are you really excited?</h1>
+
+            <div class="emoji">🥳🎉💖</div>
+
+            <p>Yay! I knew you would say YES! 🎉</p>
+
+            <button class="btn" id="excitedButton" type="button">
+                YES! LET'S GO ❤️
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 5. GIFTS SCREEN -->
+    <section class="screen" id="s-gifts">
+        <div class="panel">
+
+            <h1>Each gift has something for you!</h1>
+
+            <div class="emoji">🎁🎁🎁</div>
+
+            <div class="gifts" id="gifts"></div>
+
+            <p id="giftHint">Tap each gift box to open it!</p>
+
+            <button class="btn" id="giftNext" type="button" hidden>
+                NEXT ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- GIFT POPUP -->
+    <div class="modal" id="giftModal">
+
+        <div class="modal-card">
+
+            <h2 id="modalTitle">Your Gift 🎁</h2>
+
+            <img
+                id="modalPhoto"
+                alt="Gift photo"
+                hidden
+            >
+
+            <p id="modalMessage"></p>
+
+            <button class="btn" id="modalClose" type="button">
+                CLOSE
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- 6. BIRTHDAY SCREEN -->
+    <section class="screen" id="s-bday">
+        <div class="panel">
+
+            <p class="script">Happy</p>
+
+            <h1 class="script">Birthday!</h1>
+
+            <img
+                class="photo"
+                id="heroPhoto"
+                src="SRIJA.jpeg"
+                alt="Birthday photo"
+            >
+
+            <p id="birthdayMessage"></p>
+
+            <div class="name-ribbon" id="birthdayName"></div>
+
+            <div class="emoji">🎂💐💗</div>
+
+            <button class="btn" id="birthdayNext" type="button">
+                NEXT ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 7. CAKE SCREEN -->
+    <section class="screen" id="s-wish">
+        <div class="panel">
+
+            <h1>Make a Wish! ✨</h1>
+
+            <div class="cake" id="cake">🎂</div>
+
+            <p>Close your eyes, make a wish and blow the candles!</p>
+
+            <button class="btn" id="blowButton" type="button">
+                BLOW THE CANDLES 🕯️
+            </button>
+
+            <button class="btn" id="wishNext" type="button" hidden>
+                NEXT ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 8. MEMORIES SCREEN -->
+    <section class="screen" id="s-mem">
+        <div class="panel">
+
+            <h1>Our Memories 📸</h1>
+
+            <p>Some beautiful moments to remember forever.</p>
+
+            <div class="memories" id="memories"></div>
+
+            <button class="btn" id="memoriesNext" type="button">
+                NEXT ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 9. LETTER SCREEN -->
+    <section class="screen" id="s-letter">
+        <div class="panel">
+
+            <h1 class="script" id="letterTitle"></h1>
+
+            <div class="letter">
+
+                <h2 id="letterTo"></h2>
+
+                <div id="letterBody"></div>
+
+                <p class="signature" id="letterSignature"></p>
+
+            </div>
+
+            <button class="btn" id="letterNext" type="button">
+                ONE LAST SURPRISE ❤️
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 10. FINAL SCREEN -->
+    <section class="screen" id="s-end">
+        <div class="panel">
+
+            <h1>Happy Birthday! 🎂</h1>
+
+            <div class="emoji">💖🎉💐</div>
+
+            <h2>You deserve all the happiness!</h2>
+
+            <p id="endingMessage"></p>
+
+            <p class="signature" id="endingSignature"></p>
+
+            <button class="btn" id="restartButton" type="button">
+                START AGAIN
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="my%20pookie%20.mpeg" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+
+    <!-- MUSIC CONTROL -->
+    <button
+        id="musicButton"
+        class="music-button"
+        type="button"
+    >
+        🎵 Tap to Play
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
